@@ -1,8 +1,8 @@
 # AI-200 Study Guide: Microsoft Certified: Azure AI Cloud Developer Associate
 
-A free, open study guide for the **Microsoft Certified: Azure AI Cloud Developer Associate (AI-200)** exam. It covers every domain and topic in the official exam guide as a checklist, lists the facts worth memorizing, and links each topic to a full free lesson.
+A free, open study guide for the **Microsoft Certified: Azure AI Cloud Developer Associate (AI-200)** exam. It covers every domain and topic in the official exam guide as a checklist, lists the facts worth memorizing, and links each topic to a full lesson.
 
-Maintained by [SaveMyCert](https://www.savemycert.com/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide), where you can read every lesson free, [practice with explained questions](https://www.savemycert.com/practice/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide) and [take timed mock exams](https://www.savemycert.com/mocks/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide).
+Maintained by [SaveMyCert](https://www.savemycert.com/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide), where a free account opens every lesson, with [explained practice questions](https://www.savemycert.com/practice/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide) every day and one free 10-question timed mock. Unlimited practice and full-length [mock exams](https://www.savemycert.com/mocks/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide) are a one-time paid upgrade.
 
 ## Contents
 
@@ -47,11 +47,11 @@ Microsoft publishes each weight as a range (for example 30–35%). The figures h
 
 ## Syllabus checklist
 
-Tick each topic off once you can explain it without notes. The "Must know" facts are the ones questions turn on. Each lesson link goes to the complete, free lesson.
+Tick each topic off once you can explain it without notes. The "Must know" facts are the ones questions turn on. Each lesson link goes to the full lesson. Lesson overviews are open to everyone, and a free account opens the complete notes.
 
 ### Domain 1: Develop containerized solutions on Azure
 
-**Weight: 24%.** Building and storing images with Azure Container Registry and ACR Tasks, hosting containers on App Service, and running orchestrated workloads on Azure Container Apps (revisions, KEDA scaling) and AKS (manifests, logs, connectivity). Official weighting 20–25%.
+**Weight: 24%.** Building and storing images with Azure Container Registry and ACR Tasks, hosting containers on App Service, and running orchestrated workloads on Azure Container Apps (revisions, KEDA scaling) and AKS (manifests, logs, connectivity).
 
 - [ ] **Implement container application hosting**
   <br>Build, store, version, and manage container images by using Azure Container Registry; Build and run images by using Azure Container Registry Tasks; Deploy containers to Azure App Service, including configuring App Service to supply environment variables and secrets.
@@ -66,7 +66,7 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
 
 ### Domain 2: Develop AI solutions by using Azure data management services
 
-**Weight: 28%.** The data layer of AI apps: Azure Cosmos DB for NoSQL (SDK queries, RUs, indexing, consistency, vector search, change feed), Azure Database for PostgreSQL (schemas, pgvector indexing, compute sizing, RAG with metadata filters, connections) and Azure Managed Redis (caching and vector indexing). Official weighting 25–30%.
+**Weight: 28%.** The data layer of AI apps: Azure Cosmos DB for NoSQL (SDK queries, RUs, indexing, consistency, vector search, change feed), Azure Database for PostgreSQL (schemas, pgvector indexing, compute sizing, RAG with metadata filters, connections) and Azure Managed Redis (caching and vector indexing).
 
 - [ ] **Develop AI solutions by using Azure Cosmos DB for NoSQL**
   <br>Connect to Azure Cosmos DB for NoSQL by using the SDK and run queries; Optimize query performance and Request Units (RUs) consumption by using indexing policies and consistency levels; Store and retrieve embeddings and execute vector similarity search for semantic retrieval; Implement a change feed processor to detect and handle new or updated items.
@@ -74,12 +74,12 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
   - Must know: Keyless access = DefaultAzureCredential + a Cosmos DB data-plane role (Built-in Data Reader or Data Contributor); Azure RBAC roles like Contributor manage the account but don't authorise item reads or writes.
   - Must know: A point read with id and partition key is the cheapest lookup (about 1 RU per 1 KB); queries should be parameterized and scoped with partition_key.
 - [ ] **PostgreSQL connections, schemas and data types**
-  <br>Skills outline section (AI-200, study guide dated April 15, 2026), Develop AI solutions by using Azure Database for PostgreSQL (first part). Connect and query Azure Database for PostgreSQL by using SDKs; Model schemas and implement indexing strategies, including designing tables and choosing appropriate data types; Implement connection optimization to improve throughput and minimize latency.
+  <br>Connect and query Azure Database for PostgreSQL by using SDKs; Model schemas and implement indexing strategies, including designing tables and choosing appropriate data types; Implement connection optimization to improve throughput and minimize latency.
   - 📖 Lesson: [AI-200 Azure Database for PostgreSQL: Entra Connections, Schema Design, Data Types and Connection Pooling](https://www.savemycert.com/revision/azure-ai-cloud-developer-associate/ai-200-postgresql-connections-schema-data-types/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide)
   - Must know: Entra sign-in: token for https://ossrdbms-aad.database.windows.net/.default as the password, user name = the identity's name, role created with pgaadauth_create_principal in the postgres database.
   - Must know: Tokens are checked only at sign-in, so pools must fetch a fresh token for every new connection (callable kwargs in psycopg_pool 3.3+).
 - [ ] **PostgreSQL pgvector indexing, compute and vector search**
-  <br>Skills outline section (AI-200, study guide dated April 15, 2026), Develop AI solutions by using Azure Database for PostgreSQL (second part). Implement indexing strategies, including optimizing query latency and reducing pgvector compute overhead; Configure compute, memory, and storage resources to support vector workloads; Run vector similarity search, including storing embeddings, semantic retrieval, and implementing retrieval-augmented generation (RAG) patterns by using metadata filter.
+  <br>Implement indexing strategies, including optimizing query latency and reducing pgvector compute overhead; Configure compute, memory, and storage resources to support vector workloads; Run vector similarity search, including storing embeddings, semantic retrieval, and implementing retrieval-augmented generation (RAG) patterns by using metadata filter.
   - 📖 Lesson: [AI-200 Azure Database for PostgreSQL pgvector: HNSW, IVFFlat and DiskANN Indexes, Compute Sizing and RAG Vector Search](https://www.savemycert.com/revision/azure-ai-cloud-developer-associate/ai-200-postgresql-pgvector-indexing-vector-search/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide)
   - Must know: HNSW: best speed-recall, slower and heavier build, no training (fine on an empty table). IVFFlat: fast, light build, trained on existing rows; DiskANN (pg_diskann) for billion-scale search on flexible server.
   - Must know: IVFFlat lists = rows/1000 up to 1M rows, sqrt(rows) beyond; rebuild after large growth. ANALYZE does not retrain centroids.
@@ -91,7 +91,7 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
 
 ### Domain 3: Connect to and consume Azure services
 
-**Weight: 24%.** Messaging and serverless: Azure Service Bus queues, topics, subscriptions and dead-lettering, Azure Event Grid filters, custom events and retries, and Azure Functions triggers, bindings, configuration and deployment. Official weighting 20–25%.
+**Weight: 24%.** Messaging and serverless: Azure Service Bus queues, topics, subscriptions and dead-lettering, Azure Event Grid filters, custom events and retries, and Azure Functions triggers, bindings, configuration and deployment.
 
 - [ ] **Develop event- and message-based AI solutions**
   <br>Queue and process back-end operations by using Azure Service Bus, including dead-letter queue handling, messages, topics, and subscriptions; Implement event-driven workflows by using Azure Event Grid, including filters, custom events, and retries.
@@ -106,7 +106,7 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
 
 ### Domain 4: Secure, monitor, and troubleshoot Azure solutions
 
-**Weight: 24%.** Securing secrets with Azure Key Vault (rotation, retrieval) and configuration with Azure App Configuration, tracing distributed systems with OpenTelemetry SDKs, and analysing logs and metrics with KQL. Official weighting 20–25%.
+**Weight: 24%.** Securing secrets with Azure Key Vault (rotation, retrieval) and configuration with Azure App Configuration, tracing distributed systems with OpenTelemetry SDKs, and analysing logs and metrics with KQL.
 
 - [ ] **Implement secure Azure solutions**
   <br>Secure secrets by using Azure Key Vault, including rotation and retrieval; Store and retrieve app configuration information by using Azure App Configuration.
@@ -121,10 +121,10 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
 
 ## How to study for AI-200
 
-1. **Read the lesson for each topic** in the checklist above, starting with the heaviest domain. Every lesson is free on the [AI-200 revision notes](https://www.savemycert.com/revision/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide).
+1. **Read the lesson for each topic** in the checklist above, starting with the heaviest domain. They are all in the [AI-200 revision notes](https://www.savemycert.com/revision/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide), free with an account.
 2. **Practice straight after reading.** Answer [AI-200 practice questions](https://www.savemycert.com/practice/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide) on the topic you just read. Each option comes with an explanation of why it is right or wrong.
 3. **Review what you got wrong**, re-read that lesson section, and tick the topic off only when you get its questions right.
-4. **Take a full-length [AI-200 mock exam](https://www.savemycert.com/mocks/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide)** under the real time limit. Aim to pass mocks comfortably before you book.
+4. **Take a full-length [AI-200 mock exam](https://www.savemycert.com/mocks/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide)** under the real time limit (full-length mocks need Pro). Aim to pass mocks comfortably before you book.
 5. **On the last day**, skim the [AI-200 cheat sheet](https://www.savemycert.com/cheat-sheet/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide) instead of starting anything new.
 
 ## Sample questions
@@ -135,9 +135,9 @@ Tick each topic off once you can explain it without notes. The "Must know" facts
 
 - [Microsoft AI-200 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200): the official source (Microsoft Learn)
 - [AI-200 certification overview](https://www.savemycert.com/certifications/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide)
-- [AI-200 revision notes](https://www.savemycert.com/revision/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide): every lesson, free to read
+- [AI-200 revision notes](https://www.savemycert.com/revision/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide): every lesson, free with an account
 - [AI-200 practice questions](https://www.savemycert.com/practice/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide): with an explanation on every option
-- [AI-200 mock exams](https://www.savemycert.com/mocks/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide): full-length and timed
+- [AI-200 mock exams](https://www.savemycert.com/mocks/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide): timed; one 10-question mock is free, full-length mocks need Pro
 - [AI-200 cheat sheet](https://www.savemycert.com/cheat-sheet/azure-ai-cloud-developer-associate/?utm_source=github&utm_medium=readme&utm_campaign=ai-200-study-guide): the key facts on one page
 - [All certification study guides](https://github.com/savemycert/certification-study-guides)
 
